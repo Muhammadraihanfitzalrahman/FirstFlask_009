@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Data Mahasiswa UMY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <h2 class="title">Data Center Mahasiswa UMY</h2>
+
+    <div class="glass-card">
+        <form method="POST">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama" placeholder="Contoh: Muhammad Raihan" required>
+            </div>
+            <div class="form-group">
+                <label>Nomor Induk Mahasiswa (NIM)</label>
+                <input type="text" name="nim" placeholder="Contoh: 20230140001" required>
+            </div>
+            <div class="form-group">
+                <label>Program Studi</label>
+                <select name="jurusan">
+                    <optgroup label="Teknik">
+                        <option value="Teknik Informatika">Teknik Informatika</option>
+                        <option value="Teknik Elektro">Teknik Elektro</option>
+                        <option value="Teknik Mesin">Teknik Mesin</option>
+                        <option value="Teknik Sipil">Teknik Sipil</option>
+                    </optgroup>
+                    <optgroup label="Sosial & Politik">
+                        <option value="Hubungan Internasional">Hubungan Internasional</option>
+                        <option value="Ilmu Komunikasi">Ilmu Komunikasi</option>
+                        <option value="Ilmu Pemerintahan">Ilmu Pemerintahan</option>
+                    </optgroup>
+                    <optgroup label="Ekonomi & Hukum">
+                        <option value="Manajemen">Manajemen</option>
+                        <option value="Akuntansi">Akuntansi</option>
+                        <option value="Ilmu Hukum">Ilmu Hukum</option>
+                    </optgroup>
+                    <optgroup label="Kedokteran">
+                        <option value="Pendidikan Dokter">Pendidikan Dokter</option>
+                        <option value="Farmasi">Farmasi</option>
+                        <option value="Keperawatan">Keperawatan</option>
+                    </optgroup>
+                </select>
+            </div>
+            <button type="submit">SIMPAN DATA</button>
+        </form>
+    </div>
+
+    {% if mahasiswa %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Mahasiswa</th>
+                    <th>NIM</th>
+                    <th>Program Studi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in mahasiswa %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ m.nama }}</td>
+                    <td>{{ m.nim }}</td>
+                    <td>{{ m.jurusan }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+</body>
+</html>
